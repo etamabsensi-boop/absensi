@@ -2,144 +2,558 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
-<title>Absensi NFC</title>
+<meta name="description" content="Absensi karyawan dengan tap kartu NFC">
+<title>Etam Absensi</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314b8a6'/%3E%3Cstop offset='1' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Crect x='9' y='19' width='31' height='26' rx='4.5' fill='%23fff'/%3E%3Ccircle cx='18' cy='29' r='4' fill='%230f766e'/%3E%3Cpath d='M12.5 40.5c.9-3 3-4.6 5.5-4.6s4.6 1.6 5.5 4.6' fill='%230f766e'/%3E%3Crect x='27' y='26' width='9' height='3' rx='1.5' fill='%235eead4'/%3E%3Crect x='27' y='32' width='6' height='3' rx='1.5' fill='%235eead4'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M45 26.5a8 8 0 0 1 0 11'/%3E%3Cpath d='M50.5 21.5a15 15 0 0 1 0 21'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAwFBMVEURrpwSrZwTgGyA7t0AaGgSmo3C3dsA//9XwbZ9y8Qshn8TsJ8Rl4oSppf+/v4QhXsQjYEPenEAAAATsaBe6tQTsJ+u19RsuLGGurbQ6OYvmY9u7NgRl4qQysQvo5gOl4kRl4lPo5yp8+gRmItJmJFZs6oRlokTsqFRrKMPe3KDwr0SmIoRl4qky8gPfHIGg4OT0szh7u0PeXEPfHITsqEPe3MTsqETsqAxiYJ3wbrc8/ASd28PfHMVs5224NzB4d6x+CX7AAAAQHRSTlMVTRL/BZD/Af///8j+/////v4A/v/+////////0v//Eiz//4v//3DT/9H/ULT/jgb//yhOsG1siP///xGyE////DIL7gAACMpJREFUeNrVned22zgQhWFv6i7FIkWkSXWrWJZ7jWvy/m+1bJIAEpUEKM7on6NzMt+di0EReYC64kBHz78fH8/Oev1ev99JPobCSj5JDIeXl/PVBZJJTviF58deGkn2cXRMhlWIy9W0HsDn81mvt8s/079jXH8ihqtJVQC0zz4lMF4AixFcBiSXfr85/1MRLm4UAQrq9w7gf0kEOgAi0z+U/0mEqTQAeuz1yvp3+ofTP+9JEzmAo2L2h/U/HhcSAOh3Of8D+x+LORIBfD6y9O8cXH+qjQoAn2c9mv/7/Vbon47lCQ8AnbXX/wwCAgD16Pp3WqN/GlMWAFv/Tmv0L9UACf3f6bdL/wIBYk9fLfT/rhchCkCr+39pPigDHMHwf2lO3gJ8tr3/F2NSAHgE4//tMCABjiD0f6qJUGvX/5K9FNE7UDv7PxmrPQAC5n98HKNSAfoA/I9NBqhYABD+z+MmB3iG1P+LoyABOAPo/6wRZQAIVv8v7AwQPoQh+X87jFF3Aq3/4/E9BjiC6f+th9DOQX1g/s/7ENr2IHD+z9ekCAHs//hclgNA9H8aCB1B7P/7OEJfwfo/G8XZYQq4/r+Lr+g/uP5Pl0Oo3wfr/yRcBNj/WRvqw+z/RAWg+t9y4w8C7P+UAEH2f5x/DNDpA9Y/BoDsfzcFAK2/UQDz/jddgQb0NwjQhP/NVqAR/Y0BNON/kxVoSH9DAE35XxZg/PontHVE6AdjvfrLAIxvbZ1xO9aavxjgp607foqzHAebtVz+QoBbW3+MRPn76dcCof8lAEzkLyTY/qe+WH8RwA/bTCy5/mGCUvIXANimggcQ7L8WCPPnA9waA+CZaIR9b831vxDAtg9Rglf8exFffz7AD4MAS5kxkMx9gvy5AH8MAviSHtqajZU/F+DNIEDIG8Z/bXIYuOz8uQC2fZhBYFlvhW+y828pwJg0ESf/lgJYS7ITsfN3WgpgbbCv/mFmH3/aCpAv6LKYcQjaAbB8fS1tE/Ceq7cCV7MXz3uZXWkDWKf7vXDMnpDHrPwd9QoE3i4CPQC7ljNWKYGT5a8K4HtE+DoA/jAmN1wfi6G/KsCJV4gTWm6ng8GvYgwGpywA5voCO0kI9FTgyitFeSS8lbPPGYQA9oYAWHM6aa6/GsA3jxIlF53+YsWpEAAbBsn6BytBRFNfFWBGA5gVvzVgAvxDB/Dpi9SYIGB5aJ+/EoBHDXmAAR0gIkTC1/8Wow9VrMCIDjCqWwFi4RMS+xfMQ3T9lQAWdIBF3TFA7mCW+P53Ux4EDpm/CoDn1fPQgL2UCAujYLt+HlMGAZm/CQDVeaAwDIj9C2bg5ipQZTV6i3sI27/4xVFc0F8J4F96/i86ALAS3OL7r30jfaOorwgwowPMtOwHfPq6JyDbUDl/FYCNXButBhDQJ9018eeaFQjpAHdaACL64j/Ct2UU/dVm4oVGB9nsDdgSA8D+vKbmrwQQ6utBZYCQvuzBJwKnLoDccroigF/q+EWA+hWQ3dBUArilr9uwwjj1KyC5pcRm4tIEzAQYNQNg32EjeUFtQMUd2UCbhbQAxPuyk0VyrLI4+Ub/91PuIrTGINYFIIoBdxvAAnDpAEQbPRTAQAiQrP+xTBkTWZsr4OJLCXwmxqbJqCmACmMgroBP3Ty62G7TbQrAVu5Ccf4RY/uOFcZpDEBtHsj2vz71AMXB/v63QQC1mTjJP2IcgzpYYdoKkJ7/YJv6v3j+M+E0UA3gLgzvNAGk+0d8T0Q4aCRsQuoA4Um+mFichHUB8vMf4mCLOH0LhWNYFeAqwtdy0VXNCqT5E0eLa/z8LRIPATWAsLQnW4Q1K0AcnWAFSCsQiIeAEoAvdbwuD5Cfn9i03yPT3UsoHgIqAD59U1+RYHf+if8+MCJO37AChE59AJ91MleNYH/+Rmmhaf7unYSDeAAW2To9ZtxVrEDx+DC0iPNP/Ec+t34FIjbAoloFSkvmiDh/xscGswdxACyyAlceJ6p0U3zN/IYto3enb/jTElEFgA7569sLD+ClHoDrroPXpUWe/1tyBWABWIUKjDxPcwl4T6AkieGtYaEO0Cn8/rngAyy0AWxPrzaSBaAD5M//S7WgLEItAPvT57UtNwJYFSiet4YngtADsMufWB6NHEWA3fsXRvcDvAq4xMziqgJ0qM8Oao6Qo79DPHY5c9QAsPdffIMAPtv/zqu8gWgVoD+wozsCtv7EAAgdNQDi/aOxyS0xuwKBdAeiVYD55KB5B22DePzeUQIovv9lrgQRy/9kBQJHDaDDfYBWYyzZ+uNjYOMoAdDevxsZyX/D7kC4h3xHDaAjfJbfXP5E5MdBMvpjAKz3H5eG/UP79d2Jgk0QOWoAzLc3Nb+KOIoE+isGknj/dBz42l4GjVy+/6sCNPf+r179c4Am3//Vqf6+AmD1dzzU5PvvuivgxR8EW3/PQ5D9H1cgthBo/bMKgPV/BgBaf4MATfjfbAUa0d9sBYz73yRAQ/obAmjK/3GcI9j6xwBDwP6P48MEQHP6e941msP1fxJPaAVZ/wTgAq7/k3hAU8j6e949QnD9n8QN6g4B6+99dFF3Dtb/yRCIAaZw9fe84xjgO1j/Jw5KrrCYg9Xfe0oBpkD9H8d7do3LEKj+3nl+D80cpP8zB6UAE5j6pw7KLpOaQ/R/vJTe3YY1Aal/PAnsLlSbw/N/XoAcYAJQf+8LfqngBTT/J8sg4lrHS2j6fxTupZzC8n+8kylebXoBSv+tgfDLZeeA/J93oML1vkM4+p9/oV2wPB1C8f/5Pf2K6ykU/e9Zl4xPQfjfu2df8y7vopboXwToToat9/97lwfQvblsuf7HXT5AdzJvdf//0hUBSMzJLZh/uQD8IhzQ/9fvXTkAfjc6lP6F7sMH6N6s2ub/p5uuCkDso1Wb9H96Z+XJBIhjNWyH/z8eOEnyAJIyDA+t//XDOzdFPkAyni/mw0P5//z6/kaUnxAgHdLT1dfLYczRkP7nH9fXTw/HxzK5/Q/ujSS+erxDzwAAAABJRU5ErkJggg==">
 <style>
   :root {
-    --bg: #f4f6f8; --card: #ffffff; --text: #111827; --muted: #6b7280; --line: #e5e7eb;
-    --brand: #0f766e; --on-brand: #ffffff; --ok: #15803d; --warn: #b45309; --err: #b91c1c; --info: #1d4ed8;
+    --bg: #f3f6f8; --surface: #ffffff; --surface-2: #f7f9fb; --text: #0f172a; --muted: #5b6676; --line: #e3e8ee;
+    --brand: #0f766e; --brand-strong: #115e59; --brand-soft: #ccfbf1; --on-brand: #ffffff;
+    --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7;
+    --err: #b91c1c; --err-soft: #fee2e2; --info: #1d4ed8; --info-soft: #dbeafe;
+    --test: #6d28d9; --test-soft: #ede9fe;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 6px 20px rgba(15, 23, 42, .06);
+    --radius: 18px;
+    color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0b1220; --card: #111a2b; --text: #e5e7eb; --muted: #9ca3af; --line: #1f2a3d;
-      --brand: #2dd4bf; --on-brand: #042f2e; --ok: #4ade80; --warn: #fbbf24; --err: #f87171; --info: #60a5fa; }
+    :root {
+      --bg: #0a111c; --surface: #111b2a; --surface-2: #0d1623; --text: #e6edf5; --muted: #9aa8b8; --line: #1f2c3e;
+      --brand: #2dd4bf; --brand-strong: #5eead4; --brand-soft: #0f3b3a; --on-brand: #042f2e;
+      --ok: #4ade80; --ok-soft: #12301f; --warn: #fbbf24; --warn-soft: #3a2a0c;
+      --err: #f87171; --err-soft: #3b1515; --info: #60a5fa; --info-soft: #132a4a;
+      --test: #a78bfa; --test-soft: #2a1f4a;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+      color-scheme: dark;
+    }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
-  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; }
-  header h1 { font-size: 18px; margin: 0; }
-  #clock { font-variant-numeric: tabular-nums; color: var(--muted); }
-  main { padding: 0 16px 24px; max-width: 560px; margin: 0 auto; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-  #status { text-align: center; padding: 28px 16px; min-height: 190px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
-  #statusIcon { font-size: 54px; line-height: 1; }
-  #statusTitle { font-size: 22px; font-weight: 700; }
-  #statusSub { color: var(--muted); word-break: break-word; }
-  .ok #statusTitle { color: var(--ok); } .warn #statusTitle { color: var(--warn); }
-  .err #statusTitle { color: var(--err); } .info #statusTitle { color: var(--info); }
-  button { font: inherit; border: 0; border-radius: 10px; padding: 12px 16px; cursor: pointer; }
-  button:disabled { opacity: .7; cursor: default; }
-  .primary { background: var(--brand); color: var(--on-brand); width: 100%; font-weight: 600; font-size: 18px; padding: 16px; }
-  .ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .row > * { flex: 1; }
-  label { display: block; font-size: 14px; color: var(--muted); margin: 10px 0 4px; }
-  input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
-  ul { list-style: none; padding: 0; margin: 0; }
-  li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-  li:last-child { border-bottom: 0; }
-  li small { color: var(--muted); }
-  .pill { font-size: 12px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); align-self: center; white-space: nowrap; }
-  h2 { font-size: 15px; margin: 0 0 8px; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  svg.i { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .hidden { display: none !important; }
-  #queueInfo { font-size: 14px; color: var(--warn); }
-  code { word-break: break-all; }
-  dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); width: min(92vw, 460px); padding: 16px; }
-  dialog::backdrop { background: rgba(0,0,0,.45); }
+
+  /* ---------- Header ---------- */
+  .topbar { background: var(--surface); border-bottom: 1px solid var(--line); padding: max(12px, env(safe-area-inset-top)) 16px 12px; }
+  .topbar-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .brand svg { width: 40px; height: 40px; flex: none; }
+  .brand-text { min-width: 0; }
+  .brand-name { font-size: 17px; font-weight: 750; letter-spacing: -.01em; line-height: 1.2; }
+  .brand-org { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clock { text-align: right; }
+  .clock-time { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 1.1; }
+  .clock-date { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 1040px; margin: 0 auto; padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
+  @media (min-width: 880px) {
+    main { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; padding-top: 24px; }
+    .col-side { position: sticky; top: 16px; }
+  }
+  .col { display: grid; gap: 14px; min-width: 0; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+  /* ---------- Pemberitahuan ---------- */
+  .notice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; border: 1px solid; font-size: 15px; }
+  .notice svg.i { margin-top: 2px; width: 22px; height: 22px; }
+  .notice b { display: block; margin-bottom: 2px; }
+  .notice p { margin: 0; }
+  .notice .btn { margin-top: 10px; }
+  .notice-err { background: var(--err-soft); border-color: color-mix(in srgb, var(--err) 30%, transparent); }
+  .notice-err svg.i { color: var(--err); }
+  .notice-setup { background: var(--info-soft); border-color: color-mix(in srgb, var(--info) 30%, transparent); }
+  .notice-setup svg.i { color: var(--info); }
+  .notice-queue { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+  .notice-queue svg.i { color: var(--warn); }
+  .test-banner { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: var(--test); color: #fff; font-weight: 600; font-size: 15px; }
+  .test-banner svg.i { width: 22px; height: 22px; }
+  @media (prefers-color-scheme: dark) { .test-banner { color: #1e1033; } }
+
+  /* ---------- Panel status ---------- */
+  .status { --tone: var(--info); --tone-soft: var(--info-soft); position: relative; overflow: hidden; text-align: center; padding: 32px 20px 30px; min-height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: border-color .2s; }
+  .status::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--tone); }
+  .status.s-ok   { --tone: var(--ok);   --tone-soft: var(--ok-soft); }
+  .status.s-warn { --tone: var(--warn); --tone-soft: var(--warn-soft); }
+  .status.s-err  { --tone: var(--err);  --tone-soft: var(--err-soft); }
+  .status.s-test { --tone: var(--test); --tone-soft: var(--test-soft); }
+  .status.s-idle, .status.s-busy { --tone: var(--brand); --tone-soft: var(--brand-soft); }
+  .status.s-ok, .status.s-warn, .status.s-err { border-color: color-mix(in srgb, var(--tone) 45%, var(--line)); }
+  .visual { position: relative; width: 112px; height: 112px; display: grid; place-items: center; margin-bottom: 12px; }
+  .visual-icon { position: relative; z-index: 1; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: var(--tone-soft); color: var(--tone); }
+  .visual-icon svg.i { width: 46px; height: 46px; stroke-width: 1.9; }
+  .ring { position: absolute; inset: 8px; border-radius: 50%; border: 2px solid var(--tone); opacity: 0; }
+  .scanning .ring { animation: ripple 2.4s ease-out infinite; }
+  .scanning .ring.r2 { animation-delay: 1.2s; }
+  @keyframes ripple { 0% { transform: scale(.85); opacity: .55; } 100% { transform: scale(1.45); opacity: 0; } }
+  .s-busy .visual-icon svg.i { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pop .visual-icon { animation: pop .35s cubic-bezier(.2, .9, .3, 1.3); }
+  @keyframes pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; background: var(--tone-soft); color: var(--tone); }
+  .status-title { margin: 2px 0 0; font-size: clamp(24px, 6.4vw, 32px); line-height: 1.2; font-weight: 750; letter-spacing: -.02em; max-width: 100%; overflow-wrap: anywhere; }
+  .status-sub { margin: 0; color: var(--muted); font-size: 16px; max-width: 34em; overflow-wrap: anywhere; }
+  .status-sub strong { color: var(--text); font-variant-numeric: tabular-nums; }
+  .hold { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; }
+  .hold span { display: block; height: 100%; width: 100%; background: var(--tone); opacity: .45; transform-origin: left; transform: scaleX(0); }
+  @keyframes hold { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+  /* ---------- Tombol ---------- */
+  .btn { font: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 18px; border-radius: 12px; border: 1px solid transparent; cursor: pointer; font-weight: 600; font-size: 15px; transition: background-color .15s, border-color .15s, transform .05s; }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { cursor: default; opacity: .6; }
+  .btn:focus-visible, input:focus-visible, .icon-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent); outline-offset: 2px; }
+  .btn-primary { background: var(--brand); color: var(--on-brand); }
+  .btn-primary:hover:not(:disabled) { background: var(--brand-strong); }
+  .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--line); }
+  .btn-secondary:hover:not(:disabled) { background: var(--surface-2); }
+  .btn-secondary[aria-pressed="true"] { background: var(--test-soft); border-color: var(--test); color: var(--test); }
+  .btn-lg { width: 100%; min-height: 58px; font-size: 18px; border-radius: 14px; }
+  .btn .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: spin .8s linear infinite; }
+  .scan-active { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; border-radius: 14px; background: var(--ok-soft); color: var(--ok); font-weight: 650; font-size: 16px; border: 1px solid color-mix(in srgb, var(--ok) 30%, transparent); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; animation: blink 1.8s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* ---------- Riwayat ---------- */
+  .section { padding: 16px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .section-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
+  .section-head span { color: var(--muted); font-size: 13px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .stat b { display: block; font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 12px; color: var(--muted); }
+  .stat.in b { color: var(--ok); } .stat.out b { color: var(--info); } .stat.q b { color: var(--warn); }
+  .log { list-style: none; padding: 0; margin: 0; max-height: 440px; overflow-y: auto; }
+  .log li { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-top: 1px solid var(--line); }
+  .log li:first-child { border-top: 0; }
+  .log li.empty { justify-content: center; color: var(--muted); font-size: 14px; padding: 18px 8px; }
+  .log .ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--surface-2); color: var(--muted); }
+  .log .ico svg.i { width: 18px; height: 18px; }
+  .log .k-in .ico { background: var(--ok-soft); color: var(--ok); }
+  .log .k-late .ico, .log .k-off .ico { background: var(--warn-soft); color: var(--warn); }
+  .log .k-out .ico, .log .k-sync .ico { background: var(--info-soft); color: var(--info); }
+  .log .k-err .ico { background: var(--err-soft); color: var(--err); }
+  .log .k-test .ico { background: var(--test-soft); color: var(--test); }
+  .log .k-info .ico { background: var(--brand-soft); color: var(--brand); }
+  .log .txt { flex: 1; min-width: 0; }
+  .log .t1 { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .log .t2 { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .log time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+  .foot { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; font-size: 12.5px; color: var(--muted); padding: 2px 4px; }
+  .conn { display: inline-flex; align-items: center; gap: 6px; }
+  .conn::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .conn.ok::before { background: var(--ok); } .conn.off::before { background: var(--warn); } .conn.bad::before { background: var(--err); }
+
+  /* ---------- Dialog ---------- */
+  dialog { border: 0; padding: 0; border-radius: 20px; background: var(--surface); color: var(--text); width: min(100vw - 24px, 480px); max-height: calc(100dvh - 24px); box-shadow: 0 20px 60px rgba(0, 0, 0, .3); }
+  dialog::backdrop { background: rgba(8, 15, 28, .55); }
+  .dlg { padding: 20px; }
+  .dlg-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+  .dlg-head .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); flex: none; }
+  .dlg-head .ico svg.i { width: 22px; height: 22px; }
+  .dlg-head h2 { margin: 0; font-size: 19px; line-height: 1.3; }
+  .dlg-head p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .dlg-head > div { flex: 1; min-width: 0; }
+  .icon-btn { width: 44px; height: 44px; border-radius: 10px; border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer; margin: -8px -10px 0 0; }
+  .icon-btn:hover { background: var(--surface-2); }
+  .field { margin-top: 14px; }
+  .field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .field .hint { font-size: 13px; color: var(--muted); margin-top: 5px; }
+  .field .opt { font-weight: 400; color: var(--muted); }
+  input { width: 100%; font: inherit; font-size: 16px; min-height: 48px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); }
+  input::placeholder { color: var(--muted); opacity: .75; }
+  input[aria-invalid="true"] { border-color: var(--err); }
+  .input-wrap { position: relative; }
+  .input-wrap input { padding-right: 52px; }
+  .input-wrap .icon-btn { position: absolute; right: 2px; top: 2px; margin: 0; }
+  .uid-chip { display: inline-block; margin-top: 8px; font: 600 15px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .04em; padding: 6px 10px; border-radius: 8px; background: var(--surface-2); border: 1px dashed var(--line); overflow-wrap: anywhere; }
+  .msg { margin: 14px 0 0; font-size: 14px; }
+  .msg:empty { display: none; }
+  .msg.err { color: var(--err); } .msg.ok { color: var(--ok); } .msg.info { color: var(--muted); }
+  .dlg-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .dlg-actions .btn { flex: 1 1 120px; }
+
+  select { width: 100%; font: inherit; font-size: 16px; min-height: 48px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); }
+  select:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent); outline-offset: 2px; }
+  .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .row2 input { min-width: 0; padding-inline: 10px; }
+  .dlg > div > .hint { font-size: 13px; color: var(--muted); margin-top: 5px; }
+  .codes { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .code-opt { position: relative; display: block; }
+  .code-opt input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .code-opt span { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 62px; padding: 8px 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); font-size: 12.5px; line-height: 1.25; color: var(--muted); }
+  .code-opt b { font-size: 18px; color: var(--text); }
+  .code-opt input:checked + span { border: 2px solid var(--brand); background: var(--brand-soft); color: var(--brand); }
+  .code-opt input:checked + span b { color: var(--brand); }
+  .code-opt input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent); outline-offset: 2px; }
+  dialog.wide { width: min(100vw - 24px, 680px); }
+  .day-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .day-group { margin-top: 18px; }
+  .day-group h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .day-group h3 .count { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
+  .day-group.g-absent h3 { color: var(--warn); } .day-group.g-ket h3 { color: var(--info); } .day-group.g-in h3 { color: var(--ok); }
+  .person { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; background: var(--surface); }
+  .person-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .person-name { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+  .person-name small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  .tag { flex: none; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+  .tag.t-ok { background: var(--ok-soft); color: var(--ok); } .tag.t-late { background: var(--warn-soft); color: var(--warn); }
+  .tag.t-ket { background: var(--info-soft); color: var(--info); } .tag.t-none { background: var(--warn-soft); color: var(--warn); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { font: inherit; font-size: 13px; font-weight: 700; min-height: 36px; min-width: 44px; padding: 4px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); cursor: pointer; }
+  .chip:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+  .chip.on { background: var(--info-soft); border-color: var(--info); color: var(--info); }
+  .chip.del { color: var(--err); font-weight: 600; }
+  .chip:disabled { opacity: .5; cursor: default; }
+  .chip:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent); outline-offset: 2px; }
+  .legend { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 380px) {
+    .clock-time { font-size: 19px; }
+    .brand svg { width: 34px; height: 34px; }
+    .status { min-height: 300px; padding: 26px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>Absensi NFC</h1>
-  <span id="clock">--:--:--</span>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" role="img" aria-label="Logo Etam Absensi">
+        <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
+        <rect width="64" height="64" rx="15" fill="url(#logoGrad)"/>
+        <rect x="9" y="19" width="31" height="26" rx="4.5" fill="#fff"/>
+        <circle cx="18" cy="29" r="4" fill="#0f766e"/>
+        <path d="M12.5 40.5c.9-3 3-4.6 5.5-4.6s4.6 1.6 5.5 4.6" fill="#0f766e"/>
+        <rect x="27" y="26" width="9" height="3" rx="1.5" fill="#5eead4"/>
+        <rect x="27" y="32" width="6" height="3" rx="1.5" fill="#5eead4"/>
+        <g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round">
+          <path d="M45 26.5a8 8 0 0 1 0 11"/>
+          <path d="M50.5 21.5a15 15 0 0 1 0 21"/>
+        </g>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-name">Etam Absensi</div>
+        <div class="brand-org" id="orgName">Tap kartu untuk absen</div>
+      </div>
+    </div>
+    <div class="clock">
+      <div class="clock-time" id="clock">--:--:--</div>
+      <div class="clock-date" id="date"></div>
+    </div>
+  </div>
 </header>
+
 <main>
-  <div id="unsupported" class="card hidden">
-    <b>Browser ini tidak mendukung NFC.</b><br>
-    Buka halaman ini dengan <b>Google Chrome di HP Android</b> (versi 89 ke atas), lewat alamat <b>https://</b>, dan pastikan NFC di HP sudah dinyalakan.
+  <div class="col">
+    <div id="unsupported" class="notice notice-err hidden" role="alert">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.5h.01"/></svg>
+      <div><b>NFC tidak bisa dipakai di sini</b><p id="unsupportedMsg"></p></div>
+    </div>
+
+    <div id="setupNotice" class="notice notice-setup hidden">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      <div>
+        <b>Langkah pertama: hubungkan ke server</b>
+        <p>Isi URL Web App dan Token dari Google Apps Script supaya absensi tercatat di Google Sheet.</p>
+        <button type="button" class="btn btn-primary" id="setupBtn">Buka Pengaturan</button>
+      </div>
+    </div>
+
+    <div id="testBanner" class="test-banner hidden" role="alert">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+      <span>Mode Tes Kartu aktif. Tap kartu TIDAK dicatat sebagai absensi.</span>
+    </div>
+
+    <section id="status" class="panel status s-idle" role="status" aria-live="polite" aria-atomic="true">
+      <div class="visual" aria-hidden="true">
+        <span class="ring"></span><span class="ring r2"></span>
+        <div class="visual-icon" id="statusIcon"></div>
+      </div>
+      <span id="statusBadge" class="badge hidden"></span>
+      <h1 class="status-title" id="statusTitle">Siap</h1>
+      <p class="status-sub" id="statusSub">Tekan Mulai Scan untuk mengaktifkan pembaca kartu.</p>
+      <div class="hold" aria-hidden="true"><span id="holdBar"></span></div>
+    </section>
+
+    <button type="button" id="startBtn" class="btn btn-primary btn-lg">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M10.5 6a9 9 0 0 1 0 12"/><path d="M14 3.5a13 13 0 0 1 0 17"/></svg>
+      Mulai Scan
+    </button>
+    <div id="scanActive" class="scan-active hidden"><span class="dot" aria-hidden="true"></span> Scanner aktif, siap membaca kartu</div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" id="harianBtn">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><path d="M16 11h5M16 15h4M16 7h5"/></svg>
+        Kehadiran
+      </button>
+      <button type="button" class="btn btn-secondary" id="ketBtn">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg>
+        Catat Izin
+      </button>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" id="testBtn" aria-pressed="false">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+        <span id="testBtnText">Tes Kartu</span>
+      </button>
+      <button type="button" class="btn btn-secondary" id="settingsBtn">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        Pengaturan
+      </button>
+    </div>
   </div>
 
-  <div id="status" class="card info">
-    <div id="statusIcon">📱</div>
-    <div id="statusTitle">Siap</div>
-    <div id="statusSub">Tekan tombol di bawah untuk mulai memindai kartu</div>
-  </div>
+  <div class="col col-side">
+    <div id="queueNotice" class="notice notice-queue hidden" role="status">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 19h14"/></svg>
+      <div><b id="queueTitle"></b><p>Akan dikirim otomatis begitu internet kembali, dengan jam tap aslinya. Jangan hapus data browser di HP ini.</p></div>
+    </div>
 
-  <button id="startBtn" class="primary">Mulai Scan</button>
-  <p id="queueInfo" class="hidden"></p>
+    <section class="panel section" aria-labelledby="histTitle">
+      <div class="section-head">
+        <h2 id="histTitle">Riwayat hari ini</h2>
+        <span>di HP ini</span>
+      </div>
+      <div class="stats">
+        <div class="stat in"><b id="cntIn">0</b><span>Masuk</span></div>
+        <div class="stat out"><b id="cntOut">0</b><span>Pulang</span></div>
+        <div class="stat q"><b id="cntQueue">0</b><span>Antrian</span></div>
+      </div>
+      <ul class="log" id="log"></ul>
+    </section>
 
-  <div class="card" style="margin-top:14px">
-    <h2>Tap terakhir</h2>
-    <ul id="log"><li><small>Belum ada tap</small></li></ul>
-  </div>
-
-  <div class="row">
-    <button class="ghost" id="testBtn">Mode Tes Kartu</button>
-    <button class="ghost" id="settingsBtn">Pengaturan</button>
+    <div class="foot">
+      <span class="conn" id="conn">Belum terhubung</span>
+      <span id="rule"></span>
+    </div>
   </div>
 </main>
 
-<dialog id="settingsDlg">
-  <h2>Pengaturan</h2>
-  <label for="urlIn">URL Web App (Apps Script)</label>
-  <input id="urlIn" placeholder="https://script.google.com/macros/s/.../exec" inputmode="url">
-  <label for="tokenIn">Token</label>
-  <input id="tokenIn" placeholder="sama dengan CONFIG.TOKEN">
-  <p id="settingsMsg" style="font-size:14px;color:var(--muted)"></p>
-  <div class="row">
-    <button class="ghost" id="testConnBtn">Tes Koneksi</button>
-    <button class="primary" id="saveSettingsBtn" style="font-size:16px;padding:12px">Simpan</button>
-  </div>
+<dialog id="settingsDlg" aria-labelledby="settingsTitle">
+  <form class="dlg" id="settingsForm" novalidate>
+    <div class="dlg-head">
+      <div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></div>
+      <div><h2 id="settingsTitle">Pengaturan</h2><p>Disimpan hanya di HP ini.</p></div>
+      <button type="button" class="icon-btn" data-close aria-label="Tutup"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="field">
+      <label for="urlIn">URL Web App</label>
+      <input id="urlIn" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec" aria-describedby="urlHint">
+      <div class="hint" id="urlHint">Dari Apps Script: Deploy &gt; Manage deployments. Berakhiran <b>/exec</b>.</div>
+    </div>
+    <div class="field">
+      <label for="tokenIn">Token</label>
+      <div class="input-wrap">
+        <input id="tokenIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sama dengan CONFIG.TOKEN" aria-describedby="tokenHint">
+        <button type="button" class="icon-btn" id="tokenToggle" aria-label="Tampilkan token" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <div class="hint" id="tokenHint">Harus sama persis dengan CONFIG.TOKEN di Code.gs.</div>
+    </div>
+    <div class="field">
+      <label for="orgIn">Nama kantor <span class="opt">(opsional)</span></label>
+      <input id="orgIn" autocomplete="organization" maxlength="60" placeholder="Misalnya: PT Maju Jaya, Cabang Samarinda">
+    </div>
+    <p class="msg" id="settingsMsg" role="status" aria-live="polite"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-secondary" id="testConnBtn">Tes Koneksi</button>
+      <button type="submit" class="btn btn-primary" id="saveSettingsBtn">Simpan</button>
+    </div>
+  </form>
 </dialog>
 
-<dialog id="registerDlg">
-  <h2>Daftarkan kartu baru</h2>
-  <p style="margin:0;color:var(--muted);font-size:14px">UID: <code id="regUid"></code></p>
-  <label for="regNama">Nama karyawan</label>
-  <input id="regNama" autocomplete="off">
-  <label for="regNik">NIK / No. karyawan (opsional)</label>
-  <input id="regNik" autocomplete="off">
-  <label for="regPin">PIN admin</label>
-  <input id="regPin" type="password" autocomplete="off">
-  <p id="regMsg" style="font-size:14px;color:var(--err)"></p>
-  <div class="row">
-    <button class="ghost" id="regCancel">Batal</button>
-    <button class="primary" id="regSave" style="font-size:16px;padding:12px">Daftarkan</button>
-  </div>
+<dialog id="registerDlg" aria-labelledby="regTitle">
+  <form class="dlg" id="registerForm" novalidate>
+    <div class="dlg-head">
+      <div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.3 1.7-2 3-2s2.4.7 3 2"/><path d="M14 10h4M14 13h3"/></svg></div>
+      <div><h2 id="regTitle">Daftarkan kartu baru</h2><p>Kartu ini belum terdaftar. Khusus admin.</p><span class="uid-chip" id="regUid"></span></div>
+      <button type="button" class="icon-btn" data-close aria-label="Tutup"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="field">
+      <label for="regNama">Nama karyawan</label>
+      <input id="regNama" autocomplete="off" autocapitalize="words" maxlength="80" required>
+    </div>
+    <div class="field">
+      <label for="regNik">NIK / No. karyawan <span class="opt">(opsional)</span></label>
+      <input id="regNik" autocomplete="off" maxlength="40">
+    </div>
+    <div class="field">
+      <label for="regPin">PIN admin</label>
+      <input id="regPin" type="password" inputmode="numeric" autocomplete="off" required>
+    </div>
+    <p class="msg" id="regMsg" role="alert"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-secondary" data-close>Batal</button>
+      <button type="submit" class="btn btn-primary" id="regSave">Daftarkan</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="ketDlg" aria-labelledby="ketTitle">
+  <form class="dlg" id="ketForm" novalidate>
+    <div class="dlg-head">
+      <div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></div>
+      <div><h2 id="ketTitle">Catat keterangan</h2><p>Sakit, cuti, haid, atau izin. Khusus admin.</p></div>
+      <button type="button" class="icon-btn" data-close aria-label="Tutup"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div id="ketStep1">
+      <div class="field">
+        <label for="ketPin">PIN admin</label>
+        <input id="ketPin" type="password" inputmode="numeric" autocomplete="off">
+      </div>
+    </div>
+    <div id="ketStep2" class="hidden">
+      <div class="field">
+        <label for="ketEmp">Karyawan</label>
+        <select id="ketEmp"></select>
+        <div class="hint">Atau tempelkan kartu karyawan ke HP untuk memilihnya otomatis.</div>
+      </div>
+      <fieldset class="field" style="border:0;padding:0;margin-inline:0">
+        <legend style="font-size:14px;font-weight:600;margin-bottom:6px;padding:0">Keterangan</legend>
+        <div class="codes" id="ketCodes"></div>
+      </fieldset>
+      <div class="row2">
+        <div class="field"><label for="ketDari">Dari tanggal</label><input id="ketDari" type="date"></div>
+        <div class="field"><label for="ketSampai">Sampai tanggal</label><input id="ketSampai" type="date"></div>
+      </div>
+      <div class="hint">Untuk rentang lebih dari sehari, hari Minggu dilewati otomatis.</div>
+      <div class="field">
+        <label for="ketCatatan">Catatan <span class="opt">(opsional)</span></label>
+        <input id="ketCatatan" maxlength="200" autocomplete="off" placeholder="Misalnya: ada surat dokter">
+      </div>
+    </div>
+    <p class="msg" id="ketMsg" role="alert"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-secondary" data-close>Batal</button>
+      <button type="submit" class="btn btn-primary" id="ketSave">Lanjut</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="harianDlg" class="wide" aria-labelledby="harianTitle">
+  <form class="dlg" id="harianForm" novalidate>
+    <div class="dlg-head">
+      <div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><path d="M16 11h5M16 15h4M16 7h5"/></svg></div>
+      <div><h2 id="harianTitle">Kehadiran karyawan</h2><p>Lihat siapa yang belum hadir dan isi keterangannya. Khusus admin.</p></div>
+      <button type="button" class="icon-btn" data-close aria-label="Tutup"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div id="harianStep1">
+      <div class="field">
+        <label for="harianPin">PIN admin</label>
+        <input id="harianPin" type="password" inputmode="numeric" autocomplete="off">
+      </div>
+    </div>
+    <div id="harianStep2" class="hidden">
+      <div class="field">
+        <label for="harianTgl">Tanggal</label>
+        <input id="harianTgl" type="date">
+      </div>
+      <div class="day-stats">
+        <div class="stat in"><b id="hCntIn">0</b><span>Hadir</span></div>
+        <div class="stat out"><b id="hCntKet">0</b><span>Ada keterangan</span></div>
+        <div class="stat q"><b id="hCntAbs">0</b><span>Belum hadir</span></div>
+      </div>
+      <div class="legend" id="harianLegend"></div>
+      <div id="harianList" aria-live="polite"></div>
+    </div>
+    <p class="msg" id="harianMsg" role="alert"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-secondary" data-close>Tutup</button>
+      <button type="submit" class="btn btn-primary" id="harianGo">Lanjut</button>
+    </div>
+  </form>
 </dialog>
 
 <script>
 (() => {
+  'use strict';
   const $ = id => document.getElementById(id);
   const LS = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
   };
-  let settings = LS.get('absensi_settings', { url: '', token: '' });
+  const todayKey = () => new Date().toLocaleDateString('sv-SE'); // yyyy-mm-dd menurut jam HP
+  const fmtTime = (d, sec) => d.toLocaleTimeString('id-ID', sec
+    ? { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }
+    : { hour: '2-digit', minute: '2-digit', hour12: false }).replace(/\./g, ':');
+
+  let settings = Object.assign({ url: '', token: '', org: '' }, LS.get('absensi_settings', {}));
   let queue = LS.get('absensi_queue', []);
+  let hist = LS.get('absensi_hist', null);
+  if (!hist || hist.day !== todayKey() || !Array.isArray(hist.items)) hist = { day: todayKey(), items: [] };
+  let serverInfo = LS.get('absensi_server', null);
   let testMode = false;
   let reader = null;
   let lastUid = '', lastAt = 0;
-  let history = [];
-  let wakeLock = null;
+
+  // ---------- Ikon (SVG garis, 24x24) ----------
+  const P = {
+    nfc: '<path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M10.5 6a9 9 0 0 1 0 12"/><path d="M14 3.5a13 13 0 0 1 0 17"/>',
+    phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8 5.2-5.8"/>',
+    out: '<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m15 8 4 4-4 4"/><path d="M19 12H9"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    spin: '<path d="M12 3a9 9 0 1 0 9 9"/>',
+    save: '<path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 19h14"/>',
+    question: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/>',
+    ban: '<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
+    alert: '<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.5h.01"/>',
+    flask: '<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/>',
+    card: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.3 1.7-2 3-2s2.4.7 3 2"/><path d="M14 10h4M14 13h3"/>',
+    repeat: '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15"/><path d="M4 20v-5h5"/>',
+    settings: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  };
+  const svg = name => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[name] || ''}</svg>`;
 
   // ---------- Jam ----------
-  const tick = () => { $('clock').textContent = new Date().toLocaleTimeString('id-ID', { hour12: false }); };
-  tick(); setInterval(tick, 500);
+  function tick() {
+    const d = new Date();
+    $('clock').textContent = fmtTime(d, true);
+    $('date').textContent = d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    if (hist.day !== todayKey()) { hist = { day: todayKey(), items: [] }; LS.set('absensi_hist', hist); renderHistory(); }
+  }
 
-  // ---------- Tampilan status ----------
+  // ---------- Panel status ----------
+  // kind: idle | busy | ok | warn | err | test.  sub: teks, atau array berisi teks dan {b: 'teks tebal'}.
   let resetTimer;
-  function show(kind, icon, title, sub, holdMs = 4000) {
-    $('status').className = 'card ' + kind;
-    $('statusIcon').textContent = icon;
+  function show(kind, icon, title, sub, opts = {}) {
+    const hold = opts.hold === undefined ? 4500 : opts.hold;
+    $('status').className = 'panel status s-' + kind + (opts.scanning ? ' scanning' : '') + (opts.pop ? ' pop' : '');
+    $('statusIcon').innerHTML = svg(icon);
     $('statusTitle').textContent = title;
-    $('statusSub').textContent = sub || '';
+    const subEl = $('statusSub');
+    subEl.textContent = '';
+    (Array.isArray(sub) ? sub : [sub || '']).forEach(part => {
+      if (part && typeof part === 'object') { const s = document.createElement('strong'); s.textContent = part.b; subEl.appendChild(s); }
+      else subEl.appendChild(document.createTextNode(part));
+    });
+    const badge = $('statusBadge');
+    badge.textContent = opts.badge || '';
+    badge.classList.toggle('hidden', !opts.badge);
+    const bar = $('holdBar');
+    bar.style.animation = 'none';
     clearTimeout(resetTimer);
-    if (holdMs && reader) resetTimer = setTimeout(idle, holdMs);
+    if (hold && reader) {
+      void bar.offsetWidth; // mulai ulang animasi garis waktu
+      bar.style.animation = `hold ${hold}ms linear forwards`;
+      resetTimer = setTimeout(idle, hold);
+    }
   }
   function idle() {
-    if (testMode) show('info', '🧪', 'Mode Tes Kartu', 'Tempelkan kartu untuk melihat UID-nya. Tidak ada absensi yang dicatat.', 0);
-    else show('info', '📶', 'Tempelkan kartu', 'Dekatkan kartu ke bagian belakang HP', 0);
+    if (!reader) show('idle', 'phone', 'Siap', 'Tekan Mulai Scan untuk mengaktifkan pembaca kartu.', { hold: 0 });
+    else if (testMode) show('test', 'flask', 'Mode Tes Kartu', 'Tempelkan kartu untuk melihat UID-nya. Tidak ada absensi yang dicatat.', { hold: 0, scanning: true });
+    else show('idle', 'nfc', 'Tempelkan kartu', 'Dekatkan kartu ke bagian belakang HP sampai terdengar bunyi.', { hold: 0, scanning: true });
   }
 
   // ---------- Bunyi & getar ----------
@@ -147,52 +561,106 @@
   function beep(ok = true) {
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      const o = actx.createOscillator(), g = actx.createGain();
-      o.frequency.value = ok ? 1200 : 300; o.connect(g); g.connect(actx.destination);
-      g.gain.setValueAtTime(0.15, actx.currentTime);
-      o.start(); o.stop(actx.currentTime + (ok ? 0.12 : 0.4));
+      if (actx.state === 'suspended') actx.resume();
+      const play = (freq, start, dur) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine'; o.frequency.value = freq; o.connect(g); g.connect(actx.destination);
+        const t = actx.currentTime + start;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.2, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.start(t); o.stop(t + dur + 0.02);
+      };
+      if (ok) { play(880, 0, 0.12); play(1320, 0.12, 0.16); } else { play(330, 0, 0.22); play(247, 0.25, 0.35); }
     } catch {}
-    if (navigator.vibrate) navigator.vibrate(ok ? 80 : [80, 60, 80, 60, 200]);
+    if (navigator.vibrate) navigator.vibrate(ok ? 80 : [90, 60, 90, 60, 220]);
   }
 
-  // ---------- Riwayat ----------
-  function addHistory(text, sub) {
-    history.unshift({ text, sub, at: new Date().toLocaleTimeString('id-ID', { hour12: false }) });
-    history = history.slice(0, 10);
-    $('log').innerHTML = '';
-    for (const h of history) {
-      const li = document.createElement('li');
-      const left = document.createElement('span'); left.textContent = h.text;
-      const small = document.createElement('small'); small.textContent = ' ' + (h.sub || '');
-      left.appendChild(small);
-      const right = document.createElement('span'); right.className = 'pill'; right.textContent = h.at;
-      li.append(left, right); $('log').appendChild(li);
+  // ---------- Riwayat (tersimpan per hari di HP ini) ----------
+  // kind: in | late | out | err | off | test | info | sync.  count: 'in' / 'out' / '' untuk penghitung.
+  const KIND_ICON = { in: 'check', late: 'clock', out: 'out', err: 'alert', off: 'save', test: 'flask', info: 'card', sync: 'repeat' };
+  function addHistory(kind, title, sub, count) {
+    if (hist.day !== todayKey()) hist = { day: todayKey(), items: [] };
+    hist.items.unshift({ kind, title, sub: sub || '', at: fmtTime(new Date(), false), count: count || '' });
+    hist.items = hist.items.slice(0, 300);
+    LS.set('absensi_hist', hist);
+    renderHistory();
+  }
+  function renderHistory() {
+    const ul = $('log');
+    ul.textContent = '';
+    if (!hist.items.length) {
+      const li = document.createElement('li'); li.className = 'empty';
+      li.textContent = 'Belum ada tap hari ini.'; ul.appendChild(li);
     }
+    for (const h of hist.items.slice(0, 50)) {
+      const li = document.createElement('li'); li.className = 'k-' + h.kind;
+      const ico = document.createElement('span'); ico.className = 'ico'; ico.innerHTML = svg(KIND_ICON[h.kind] || 'card');
+      const txt = document.createElement('div'); txt.className = 'txt';
+      const t1 = document.createElement('div'); t1.className = 't1'; t1.textContent = h.title;
+      const t2 = document.createElement('div'); t2.className = 't2'; t2.textContent = h.sub;
+      txt.append(t1, t2);
+      const tm = document.createElement('time'); tm.textContent = h.at;
+      li.append(ico, txt, tm); ul.appendChild(li);
+    }
+    $('cntIn').textContent = hist.items.filter(h => h.count === 'in').length;
+    $('cntOut').textContent = hist.items.filter(h => h.count === 'out').length;
+  }
+
+  // ---------- Status koneksi & tampilan umum ----------
+  function setConn(state, text) {
+    $('conn').className = 'conn ' + ({ ok: 'ok', offline: 'off', bad: 'bad' }[state] || '');
+    $('conn').textContent = text;
+  }
+  function renderChrome() {
+    $('orgName').textContent = settings.org || 'Tap kartu untuk absen';
+    $('setupNotice').classList.toggle('hidden', !!settings.url || !!nfcProblem);
+    if (!settings.url) setConn('', 'Server belum diatur');
+    $('rule').textContent = serverInfo && serverInfo.jamMasuk
+      ? `Jam masuk ${serverInfo.jamMasuk}, toleransi ${serverInfo.toleransiMenit} menit` : '';
   }
 
   // ---------- API ----------
-  async function api(payload, timeoutMs = 15000) {
-    if (!settings.url) throw new Error('URL belum diatur');
+  function apiError(kind, message) { const e = new Error(message); e.kind = kind; return e; }
+  async function api(payload, s = settings, timeoutMs = 15000) {
+    if (!s.url) throw apiError('config', 'Koneksi server belum diatur');
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), timeoutMs);
+    let res;
     try {
       // Content-Type text/plain agar browser tidak mengirim preflight CORS ke Apps Script.
-      const res = await fetch(settings.url, {
-        method: 'POST', body: JSON.stringify({ ...payload, token: settings.token }),
+      res = await fetch(s.url, {
+        method: 'POST', body: JSON.stringify({ ...payload, token: s.token }),
         headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ctl.signal, redirect: 'follow',
       });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return await res.json();
+    } catch (e) {
+      throw apiError('network', e.name === 'AbortError' ? 'Server tidak merespons dalam 15 detik' : 'Tidak bisa terhubung ke server');
     } finally { clearTimeout(t); }
+    if (!res.ok) throw apiError('server', 'Server membalas dengan kode ' + res.status);
+    const text = await res.text();
+    try { return JSON.parse(text); }
+    catch { throw apiError('server', 'Balasan server tidak dikenali. Pastikan URL benar dan Web App di-deploy dengan akses "Anyone"'); }
+  }
+  const codeOf = r => r.code || (/Token salah/.test(r.message || '') ? 'bad_token' : /Server sibuk/.test(r.message || '') ? 'busy' : '');
+  // Kesalahan yang tidak boleh membuang tap: tap disimpan dan dikirim ulang nanti.
+  const isRetryable = r => r && r.status === 'error' && ['bad_token', 'busy', 'not_configured'].includes(codeOf(r));
+  function friendlyError(r) {
+    switch (codeOf(r)) {
+      case 'bad_token': return ['Token tidak cocok', 'Buka Pengaturan dan samakan Token dengan CONFIG.TOKEN di Code.gs.'];
+      case 'not_configured': return ['Server belum diatur', r.message + '.'];
+      case 'busy': return ['Server sedang sibuk', 'Coba tempel kartu lagi sebentar lagi.'];
+      default: return ['Gagal mencatat', r.message || 'Terjadi kesalahan yang tidak diketahui.'];
+    }
   }
 
   // ---------- Antrian offline ----------
   function saveQueue() {
     LS.set('absensi_queue', queue);
-    const q = $('queueInfo');
-    if (queue.length) { q.textContent = `⏳ ${queue.length} tap tersimpan offline, akan dikirim otomatis saat internet kembali.`; q.classList.remove('hidden'); }
-    else q.classList.add('hidden');
+    $('cntQueue').textContent = queue.length;
+    $('queueTitle').textContent = `${queue.length} tap menunggu dikirim`;
+    $('queueNotice').classList.toggle('hidden', !queue.length);
   }
+  function enqueue(uid) { queue.push({ uid, clientTime: new Date().toISOString() }); saveQueue(); }
   let flushing = false;
   async function flushQueue() {
     if (flushing || !queue.length || !settings.url) return;
@@ -202,164 +670,528 @@
         const item = queue[0];
         let r;
         try { r = await api({ action: 'tap', uid: item.uid, offline: true, clientTime: item.clientTime }); }
-        catch { break; } // masih offline, coba lagi nanti
-        if (r.status === 'error' && /Token salah|Server sibuk/.test(r.message || '')) break; // jangan buang data
+        catch (e) { setConn(e.kind === 'network' ? 'offline' : 'bad', e.kind === 'network' ? 'Offline, tap disimpan di HP' : 'Server bermasalah'); break; }
+        if (isRetryable(r)) { setConn('bad', friendlyError(r)[0]); break; } // jangan buang data
+        setConn('ok', 'Terhubung ke server');
         queue.shift(); saveQueue();
-        const label = r.status === 'ok' ? `${r.nama} (${r.type})` : r.status === 'unknown' ? 'Kartu tak dikenal' : (r.message || r.status);
-        addHistory('↻ ' + label, 'terkirim dari offline');
+        const ok = r.status === 'ok';
+        const label = ok ? `${r.nama} (${r.type === 'MASUK' ? 'Masuk' : 'Pulang'} ${r.jam})`
+          : r.status === 'unknown' ? 'Kartu tidak dikenal' : (r.message || r.status);
+        addHistory(ok ? 'sync' : 'err', label, `Terkirim dari antrian offline · UID ${item.uid}`,
+          ok ? (r.type === 'MASUK' ? 'in' : 'out') : '');
       }
     } finally { flushing = false; }
   }
   setInterval(flushQueue, 30000);
   window.addEventListener('online', flushQueue);
+  window.addEventListener('offline', () => setConn('offline', 'Offline, tap disimpan di HP'));
 
   // ---------- Proses tap ----------
+  const anyDialogOpen = () => $('registerDlg').open || $('settingsDlg').open || $('ketDlg').open || $('harianDlg').open;
   async function onCard(uid) {
     const now = Date.now();
     if (uid === lastUid && now - lastAt < 3000) return; // kartu yang sama terbaca dua kali
+    if ($('ketDlg').open && ketState) { pickKetEmployee(uid); return; } // memilih karyawan dengan tap kartunya
+    if (anyDialogOpen()) { if (navigator.vibrate) navigator.vibrate(40); return; } // admin sedang mengisi form
     lastUid = uid; lastAt = now;
 
     if (testMode) {
       beep(true);
-      show('ok', '🧪', 'Kartu terbaca', 'UID: ' + uid, 0);
-      addHistory('UID ' + uid, 'mode tes');
+      show('test', 'flask', 'Kartu terbaca', ['UID: ', { b: uid }, '. Kartu ini bisa dipakai untuk absensi.'], { hold: 8000, badge: 'Tes', pop: true });
+      addHistory('test', 'UID ' + uid, 'Mode tes, tidak dicatat');
       return;
     }
-    show('info', '⏳', 'Memproses...', 'UID ' + uid, 0);
+    if (!settings.url) {
+      enqueue(uid); beep(false);
+      show('err', 'settings', 'Server belum diatur', 'Tap disimpan di HP. Buka Pengaturan untuk mengisi URL dan Token.', { hold: 6000 });
+      addHistory('off', 'UID ' + uid, 'Disimpan, server belum diatur');
+      return;
+    }
+    show('busy', 'spin', 'Memproses…', ['Kartu ', { b: uid }], { hold: 0 });
     let r;
     try {
       r = await api({ action: 'tap', uid });
     } catch (e) {
-      queue.push({ uid, clientTime: new Date().toISOString() }); saveQueue();
+      enqueue(uid);
       beep(true);
-      show('warn', '📥', 'Tersimpan offline', 'Tidak bisa terhubung ke server. Tap akan dikirim nanti.');
-      addHistory('UID ' + uid, 'offline');
+      setConn(e.kind === 'network' ? 'offline' : 'bad', e.kind === 'network' ? 'Offline, tap disimpan di HP' : 'Server bermasalah');
+      show('warn', 'save', 'Tersimpan di HP', `${e.message}. Tap akan dikirim otomatis nanti dengan jam aslinya.`, { badge: 'Offline', pop: true, hold: 5000 });
+      addHistory('off', 'UID ' + uid, 'Tersimpan offline, menunggu dikirim');
       return;
     }
+    if (isRetryable(r)) {
+      enqueue(uid); beep(false);
+      const [title, sub] = friendlyError(r);
+      setConn('bad', title);
+      show('err', 'alert', title, sub + ' Tap ini sudah disimpan di HP dan akan dikirim ulang.', { hold: 8000 });
+      addHistory('off', 'UID ' + uid, title + ', disimpan');
+      return;
+    }
+    setConn('ok', 'Terhubung ke server');
     if (r.status === 'ok') {
       beep(true);
-      const late = r.keterangan === 'Terlambat';
-      show(late ? 'warn' : 'ok', r.type === 'MASUK' ? '✅' : '👋',
-        `${r.type === 'MASUK' ? 'Selamat datang' : 'Sampai jumpa'}, ${r.nama}`,
-        `${r.type} pukul ${r.jam}${r.keterangan ? ' · ' + r.keterangan : ''}`);
-      addHistory(r.nama, `${r.type} ${r.jam}`);
+      const masuk = r.type === 'MASUK';
+      const late = masuk && r.keterangan === 'Terlambat';
+      const sub = masuk
+        ? ['Masuk pukul ', { b: r.jam }, late ? ' · Terlambat' : ' · Tepat waktu']
+        : ['Pulang pukul ', { b: r.jam }, r.keterangan ? ' · ' + r.keterangan : ''];
+      show(late ? 'warn' : 'ok', masuk ? (late ? 'clock' : 'check') : 'out',
+        `${masuk ? 'Selamat datang' : 'Hati-hati di jalan'}, ${r.nama}`, sub,
+        { badge: masuk ? (late ? 'Masuk · Terlambat' : 'Masuk') : 'Pulang', pop: true });
+      addHistory(masuk ? (late ? 'late' : 'in') : 'out', r.nama,
+        `${masuk ? 'Masuk' : 'Pulang'} ${r.jam}${late ? ' · Terlambat' : ''}`, masuk ? 'in' : 'out');
     } else if (r.status === 'duplicate') {
       beep(true);
-      show('info', '✔️', r.nama, 'Sudah tercatat barusan, tap diabaikan');
+      show('ok', 'check', r.nama, ['Sudah tercatat pukul ', { b: r.jam }, '. Tap ulang diabaikan.'], { badge: 'Sudah tercatat', pop: true });
     } else if (r.status === 'unknown') {
       beep(false);
-      show('err', '❓', 'Kartu belum terdaftar', 'UID ' + uid, 0);
-      addHistory('Kartu tak dikenal', uid);
+      show('err', 'question', 'Kartu belum terdaftar', ['UID ', { b: uid }, '. Hubungi admin untuk mendaftarkan kartu ini.'], { hold: 0, pop: true });
+      addHistory('err', 'Kartu tidak dikenal', 'UID ' + uid);
       openRegister(uid);
     } else if (r.status === 'inactive') {
       beep(false);
-      show('err', '⛔', 'Kartu dinonaktifkan', r.nama || uid);
+      show('err', 'ban', 'Kartu dinonaktifkan', `${r.nama || uid}. Hubungi admin bila ini keliru.`, { hold: 6000, pop: true });
+      addHistory('err', r.nama || 'Kartu nonaktif', 'Kartu dinonaktifkan');
     } else {
       beep(false);
-      show('err', '⚠️', 'Gagal', r.message || 'Kesalahan tidak diketahui');
+      const [title, sub] = friendlyError(r);
+      show('err', 'alert', title, sub, { hold: 7000, pop: true });
+      addHistory('err', title, sub);
     }
   }
 
   // ---------- NFC ----------
   const normUid = s => String(s || '').toUpperCase().replace(/[^0-9A-F]/g, '');
+  function nfcSupportProblem() {
+    let framed = false;
+    try { framed = window.top !== window.self; } catch { framed = true; }
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) return 'iPhone dan iPad belum mendukung NFC di browser. Gunakan HP Android dengan Google Chrome.';
+    if (!window.isSecureContext) return 'Halaman ini harus dibuka lewat alamat https://.';
+    if (framed) return 'NFC tidak bisa berjalan di dalam bingkai (iframe). Buka alamat aplikasi ini langsung di Chrome.';
+    if (!('NDEFReader' in window)) return 'Browser ini tidak mendukung NFC. Buka dengan Google Chrome versi terbaru di HP Android, dan pastikan NFC di HP menyala.';
+    return '';
+  }
+  const nfcProblem = nfcSupportProblem();
+
+  function setScanUi() {
+    $('startBtn').classList.toggle('hidden', !!reader);
+    $('scanActive').classList.toggle('hidden', !reader);
+  }
 
   async function startScan() {
-    if (!('NDEFReader' in window)) { $('unsupported').classList.remove('hidden'); return; }
+    if (nfcProblem) {
+      $('unsupported').classList.remove('hidden');
+      show('err', 'alert', 'NFC tidak tersedia', nfcProblem, { hold: 0 });
+      return;
+    }
     if (reader) return;
-    if (!settings.url && !testMode) { openSettings(); return; }
+    if (!settings.url && !testMode) { openSettings(true); return; }
+    const btn = $('startBtn');
+    btn.disabled = true;
     try {
-      reader = new NDEFReader();
-      await reader.scan();
+      const r = new NDEFReader();
+      await r.scan();
+      reader = r;
       reader.onreading = ev => {
         const uid = normUid(ev.serialNumber);
-        if (!uid) { beep(false); show('err', '⚠️', 'UID kosong', 'Kartu terbaca tetapi HP tidak memberikan nomor seri.'); return; }
+        if (!uid) { beep(false); show('err', 'alert', 'Nomor kartu kosong', 'Kartu terbaca, tetapi HP tidak memberikan nomor serinya. Coba tempel ulang.'); return; }
         onCard(uid);
       };
       reader.onreadingerror = () => {
         beep(false);
-        show('err', '⚠️', 'Kartu tidak bisa dibaca',
-          'Kartu terdeteksi tetapi jenisnya tidak didukung browser. Lihat panduan bagian "Jika kartu tidak terbaca".', 6000);
-        addHistory('Gagal membaca kartu', 'jenis tidak didukung');
+        show('err', 'alert', 'Kartu tidak bisa dibaca',
+          'Kartu terdeteksi, tetapi jenisnya tidak didukung browser. Coba tempel ulang lebih lama. Bila tetap gagal, lihat panduan bagian "Jika kartu tidak terbaca".', { hold: 7000, pop: true });
+        addHistory('err', 'Gagal membaca kartu', 'Jenis kartu tidak didukung');
       };
-      $('startBtn').textContent = 'Scanner aktif';
-      $('startBtn').disabled = true;
+      setScanUi();
       idle();
       keepAwake();
     } catch (e) {
       reader = null;
-      const msg = e.name === 'NotAllowedError' ? 'Izin NFC ditolak. Izinkan NFC untuk situs ini di pengaturan Chrome.'
-        : e.name === 'NotSupportedError' ? 'NFC tidak tersedia. Pastikan NFC di HP menyala.'
+      const msg = e.name === 'NotAllowedError' ? 'Izin NFC ditolak. Ketuk ikon di sebelah kiri alamat situs, izinkan NFC, lalu coba lagi.'
+        : (e.name === 'NotSupportedError' || e.name === 'NotReadableError') ? 'NFC tidak tersedia. Pastikan NFC di HP menyala (Pengaturan > Koneksi > NFC), lalu coba lagi.'
         : (e.message || String(e));
-      show('err', '⚠️', 'Tidak bisa mulai scan', msg, 0);
+      show('err', 'alert', 'Tidak bisa mulai scan', msg, { hold: 0 });
+    } finally {
+      btn.disabled = false;
     }
   }
 
   async function keepAwake() {
     // NFC tidak bekerja saat layar mati atau HP terkunci, jadi jaga layar tetap menyala.
-    try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch {}
+    try { if ('wakeLock' in navigator && document.visibilityState === 'visible') await navigator.wakeLock.request('screen'); } catch {}
   }
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') { if (reader) keepAwake(); flushQueue(); }
+    if (document.visibilityState === 'visible') { if (reader) keepAwake(); flushQueue(); tick(); }
   });
 
-  // Mulai otomatis jika izin NFC sudah pernah diberikan.
-  (async () => {
-    if (!('NDEFReader' in window)) { $('unsupported').classList.remove('hidden'); return; }
-    try {
-      const p = await navigator.permissions.query({ name: 'nfc' });
-      if (p.state === 'granted' && settings.url) startScan();
-    } catch {}
-  })();
-
-  $('startBtn').onclick = startScan;
-  $('testBtn').onclick = () => {
-    testMode = !testMode;
+  function setTestMode(on) {
+    testMode = on;
     lastUid = '';
-    $('testBtn').textContent = testMode ? 'Kembali ke Absensi' : 'Mode Tes Kartu';
-    if (reader) idle(); else startScan();
-  };
+    $('testBtn').setAttribute('aria-pressed', String(on));
+    $('testBtnText').textContent = on ? 'Selesai Tes' : 'Tes Kartu';
+    $('testBanner').classList.toggle('hidden', !on);
+    if (reader) idle(); else if (on) startScan();
+  }
 
   // ---------- Pengaturan ----------
-  function openSettings() {
-    $('urlIn').value = settings.url; $('tokenIn').value = settings.token; $('settingsMsg').textContent = '';
+  let startAfterSave = false;
+  const readSettingsForm = () => ({ url: $('urlIn').value.trim(), token: $('tokenIn').value.trim(), org: $('orgIn').value.trim() });
+  function validateSettings(s) {
+    if (!s.url) return ['urlIn', 'URL Web App wajib diisi.'];
+    if (!/^https:\/\//i.test(s.url)) return ['urlIn', 'URL harus diawali https://'];
+    if (/\/dev\/?$/.test(s.url)) return ['urlIn', 'Ini URL uji (/dev) yang hanya bisa dipakai pemilik skrip. Pakai URL yang berakhiran /exec.'];
+    if (!/\/exec\/?$/.test(s.url)) return ['urlIn', 'URL Web App harus berakhiran /exec. Salin ulang dari Deploy > Manage deployments.'];
+    if (!s.token) return ['tokenIn', 'Token wajib diisi.'];
+    return null;
+  }
+  function setMsg(el, kind, text) { el.className = 'msg ' + kind; el.textContent = text; }
+  function markInvalid(id) {
+    ['urlIn', 'tokenIn'].forEach(x => $(x).removeAttribute('aria-invalid'));
+    if (id) { $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); }
+  }
+  function openSettings(thenStart) {
+    startAfterSave = !!thenStart;
+    $('urlIn').value = settings.url; $('tokenIn').value = settings.token; $('orgIn').value = settings.org;
+    markInvalid(null);
+    setMsg($('settingsMsg'), 'info', thenStart ? 'Isi pengaturan ini dulu. Setelah disimpan, scanner langsung aktif.' : '');
     $('settingsDlg').showModal();
   }
-  $('settingsBtn').onclick = openSettings;
-  $('saveSettingsBtn').onclick = () => {
-    settings = { url: $('urlIn').value.trim(), token: $('tokenIn').value.trim() };
+  function rememberServer(r) {
+    if (r && r.jamMasuk) { serverInfo = { jamMasuk: r.jamMasuk, toleransiMenit: r.toleransiMenit, tz: r.tz }; LS.set('absensi_server', serverInfo); }
+  }
+  $('settingsBtn').onclick = () => openSettings(false);
+  $('setupBtn').onclick = () => openSettings(!reader);
+  $('tokenToggle').onclick = () => {
+    const reveal = $('tokenIn').type === 'password';
+    $('tokenIn').type = reveal ? 'text' : 'password';
+    $('tokenToggle').setAttribute('aria-pressed', String(reveal));
+    $('tokenToggle').setAttribute('aria-label', reveal ? 'Sembunyikan token' : 'Tampilkan token');
+  };
+  $('settingsForm').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const s = readSettingsForm();
+    const bad = validateSettings(s);
+    if (bad) { markInvalid(bad[0]); setMsg($('settingsMsg'), 'err', bad[1]); return; }
+    const changed = s.url !== settings.url || s.token !== settings.token;
+    settings = s;
     LS.set('absensi_settings', settings);
     $('settingsDlg').close();
-    flushQueue();
-  };
+    renderChrome();
+    if (changed) { setConn('', 'Memeriksa koneksi…'); pingServer().then(flushQueue); } else flushQueue();
+    if (startAfterSave && !reader) startScan(); // masih dalam ketukan pengguna, jadi izin NFC bisa diminta
+  });
   $('testConnBtn').onclick = async () => {
-    const prev = settings;
-    settings = { url: $('urlIn').value.trim(), token: $('tokenIn').value.trim() };
-    $('settingsMsg').textContent = 'Menghubungi server...';
-    try { const r = await api({ action: 'ping' }); $('settingsMsg').textContent = (r.status === 'ok' ? '✅ ' : '❌ ') + r.message; }
-    catch (e) { $('settingsMsg').textContent = '❌ ' + (e.message || e); }
-    settings = prev;
+    const s = readSettingsForm();
+    const bad = validateSettings(s);
+    if (bad) { markInvalid(bad[0]); setMsg($('settingsMsg'), 'err', bad[1]); return; }
+    markInvalid(null);
+    const btn = $('testConnBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Menghubungi…';
+    setMsg($('settingsMsg'), 'info', 'Menghubungi server…');
+    try {
+      const r = await api({ action: 'ping' }, s);
+      if (r.status === 'ok') { rememberServer(r); setMsg($('settingsMsg'), 'ok', 'Terhubung ke server. Klik Simpan untuk memakai pengaturan ini.'); }
+      else { const [t, sub] = friendlyError(r); setMsg($('settingsMsg'), 'err', `${t}. ${sub}`); }
+    } catch (e) {
+      setMsg($('settingsMsg'), 'err', e.kind === 'network'
+        ? `${e.message}. Periksa internet dan URL, dan pastikan "Who has access" di Apps Script = Anyone.` : e.message + '.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Tes Koneksi';
+    }
   };
+  async function pingServer() {
+    if (!settings.url) return;
+    try {
+      const r = await api({ action: 'ping' });
+      if (r.status === 'ok') { rememberServer(r); setConn('ok', 'Terhubung ke server'); renderChrome(); }
+      else setConn('bad', friendlyError(r)[0]);
+    } catch (e) { setConn(e.kind === 'network' ? 'offline' : 'bad', e.kind === 'network' ? 'Offline, tap disimpan di HP' : 'Server bermasalah'); }
+  }
 
   // ---------- Pendaftaran kartu ----------
   function openRegister(uid) {
-    $('regUid').textContent = uid; $('regNama').value = ''; $('regNik').value = ''; $('regPin').value = ''; $('regMsg').textContent = '';
+    $('regUid').textContent = uid; $('regNama').value = ''; $('regNik').value = ''; $('regPin').value = '';
+    setMsg($('regMsg'), 'err', '');
+    ['regNama', 'regPin'].forEach(x => $(x).removeAttribute('aria-invalid'));
     $('registerDlg').showModal();
+    $('regNama').focus();
   }
-  $('regCancel').onclick = () => { $('registerDlg').close(); idle(); };
-  $('regSave').onclick = async () => {
+  $('registerForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
     const uid = $('regUid').textContent;
-    $('regMsg').textContent = 'Menyimpan...';
+    const nama = $('regNama').value.trim(), nik = $('regNik').value.trim(), pin = $('regPin').value;
+    ['regNama', 'regPin'].forEach(x => $(x).removeAttribute('aria-invalid'));
+    if (!nama) { $('regNama').setAttribute('aria-invalid', 'true'); $('regNama').focus(); setMsg($('regMsg'), 'err', 'Nama karyawan wajib diisi.'); return; }
+    if (!pin) { $('regPin').setAttribute('aria-invalid', 'true'); $('regPin').focus(); setMsg($('regMsg'), 'err', 'PIN admin wajib diisi.'); return; }
+    const btn = $('regSave');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Menyimpan…';
+    setMsg($('regMsg'), 'info', '');
     try {
-      const r = await api({ action: 'register', uid, nama: $('regNama').value, nik: $('regNik').value, pin: $('regPin').value });
-      if (r.status !== 'ok') { $('regMsg').textContent = r.message; return; }
+      const r = await api({ action: 'register', uid, nama, nik, pin });
+      if (r.status !== 'ok') {
+        if (r.code === 'bad_pin') { $('regPin').setAttribute('aria-invalid', 'true'); $('regPin').select(); }
+        setMsg($('regMsg'), 'err', codeOf(r) === 'bad_token' ? friendlyError(r).join('. ') : r.message);
+        return;
+      }
       $('registerDlg').close();
-      beep(true); show('ok', '🪪', r.message, 'Tempelkan kartu lagi untuk absen');
-      addHistory(r.message, uid);
+      beep(true);
+      show('ok', 'card', 'Kartu terdaftar', [{ b: r.nama || nama }, ' sudah terdaftar. Tempelkan kartu sekali lagi untuk absen.'], { hold: 7000, pop: true });
+      addHistory('info', r.nama || nama, 'Kartu baru didaftarkan · UID ' + uid);
       lastUid = ''; // kartu yang sama boleh langsung dipakai absen
-    } catch (e) { $('regMsg').textContent = 'Gagal: ' + (e.message || e); }
-  };
+    } catch (e) {
+      setMsg($('regMsg'), 'err', 'Gagal menyimpan: ' + e.message + '. Coba lagi.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Daftarkan';
+    }
+  });
+  // Tombol tutup/Batal. Setiap kali form pendaftaran ditutup (termasuk tombol Kembali / Esc), kembali ke layar scan.
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+  $('registerDlg').addEventListener('close', () => { if (!$('status').classList.contains('s-ok')) idle(); });
 
-  saveQueue();
+  // ---------- Catat keterangan (S/C/H/P1/P3, dst.) ----------
+  let ketState = null; // { pin, karyawan: [{uid,nik,nama}], kode: [{kode,arti}] } setelah PIN benar
+  function ketMsg(kind, text) { setMsg($('ketMsg'), kind, text); }
+  function openKet() {
+    if (!settings.url) { openSettings(false); return; }
+    ketState = null;
+    $('ketPin').value = ''; $('ketPin').removeAttribute('aria-invalid');
+    $('ketStep1').classList.remove('hidden'); $('ketStep2').classList.add('hidden');
+    $('ketSave').textContent = 'Lanjut';
+    ketMsg('info', '');
+    $('ketDlg').showModal();
+    $('ketPin').focus();
+  }
+  function pickKetEmployee(uid) {
+    const emp = ketState.karyawan.find(k => k.uid === uid);
+    if (emp) { $('ketEmp').value = uid; beep(true); ketMsg('ok', 'Dipilih lewat kartu: ' + emp.nama); }
+    else { beep(false); ketMsg('err', 'Kartu ' + uid + ' tidak terdaftar atau nonaktif.'); }
+  }
+  function fillKetForm() {
+    const sel = $('ketEmp');
+    sel.textContent = '';
+    const ph = document.createElement('option'); ph.value = ''; ph.textContent = '- Pilih karyawan -'; sel.appendChild(ph);
+    ketState.karyawan.forEach(k => {
+      const o = document.createElement('option'); o.value = k.uid;
+      o.textContent = k.nama + (k.nik ? ' (' + k.nik + ')' : ''); sel.appendChild(o);
+    });
+    const box = $('ketCodes');
+    box.textContent = '';
+    ketState.kode.forEach((k, i) => {
+      const lab = document.createElement('label'); lab.className = 'code-opt';
+      const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'ketKode'; inp.value = k.kode; inp.id = 'ketKode' + i;
+      const sp = document.createElement('span');
+      const b = document.createElement('b'); b.textContent = k.kode;
+      sp.append(b, document.createTextNode(k.arti));
+      lab.append(inp, sp); box.appendChild(lab);
+    });
+    const t = todayKey();
+    $('ketDari').value = t; $('ketSampai').value = t; $('ketSampai').min = t; $('ketCatatan').value = '';
+  }
+  $('ketDari').addEventListener('change', () => {
+    $('ketSampai').min = $('ketDari').value;
+    if (!$('ketSampai').value || $('ketSampai').value < $('ketDari').value) $('ketSampai').value = $('ketDari').value;
+  });
+  $('ketBtn').onclick = openKet;
+  $('ketForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const btn = $('ketSave');
+    if (btn.disabled) return;
+    let payload;
+    if (!ketState) {
+      const pin = $('ketPin').value;
+      if (!pin) { $('ketPin').setAttribute('aria-invalid', 'true'); $('ketPin').focus(); ketMsg('err', 'PIN admin wajib diisi.'); return; }
+      payload = { action: 'karyawan', pin };
+    } else {
+      const uid = $('ketEmp').value;
+      const kodeEl = document.querySelector('input[name="ketKode"]:checked');
+      const dari = $('ketDari').value, sampai = $('ketSampai').value || dari;
+      if (!uid) { $('ketEmp').focus(); ketMsg('err', 'Pilih karyawan dulu, atau tempelkan kartunya.'); return; }
+      if (!kodeEl) { ketMsg('err', 'Pilih jenis keterangan.'); return; }
+      if (!dari) { $('ketDari').focus(); ketMsg('err', 'Isi tanggal.'); return; }
+      if (sampai < dari) { $('ketSampai').focus(); ketMsg('err', 'Tanggal "sampai" tidak boleh sebelum tanggal "dari".'); return; }
+      payload = { action: 'keterangan', pin: ketState.pin, uid, kode: kodeEl.value, dari, sampai, catatan: $('ketCatatan').value.trim() };
+    }
+    const label = btn.textContent;
+    btn.disabled = true; btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> ' + (ketState ? 'Menyimpan…' : 'Memeriksa…');
+    ketMsg('info', '');
+    try {
+      const r = await api(payload);
+      if (r.status !== 'ok') {
+        if (r.message === 'Aksi tidak dikenal') ketMsg('err', 'Server belum mendukung fitur ini. Tempel Code.gs terbaru, lalu Deploy > Manage deployments > New version.');
+        else if (codeOf(r) === 'bad_token') ketMsg('err', friendlyError(r).join('. '));
+        else {
+          if (r.code === 'bad_pin') { $('ketPin').setAttribute('aria-invalid', 'true'); $('ketPin').select(); }
+          ketMsg('err', r.message);
+        }
+        return;
+      }
+      if (!ketState) {
+        ketState = { pin: payload.pin, karyawan: r.karyawan || [], kode: r.kode || [] };
+        if (!ketState.karyawan.length) { ketMsg('err', 'Belum ada karyawan aktif di tab Karyawan.'); ketState = null; return; }
+        fillKetForm();
+        $('ketStep1').classList.add('hidden'); $('ketStep2').classList.remove('hidden');
+        btn.dataset.next = 'Simpan';
+        $('ketEmp').focus();
+      } else {
+        $('ketDlg').close();
+        beep(true);
+        show('ok', 'card', 'Keterangan tersimpan', [{ b: r.nama }, `: ${r.kode} (${r.arti}), ${r.hari} hari.`], { hold: 6000, pop: true });
+        addHistory('info', r.nama, `${r.kode} · ${r.arti} · ${r.hari} hari`);
+      }
+    } catch (e) {
+      ketMsg('err', 'Gagal: ' + e.message + '. Coba lagi.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = btn.dataset.next || label;
+      delete btn.dataset.next;
+    }
+  });
+  $('ketDlg').addEventListener('close', () => { ketState = null; });
+
+  // ---------- Kehadiran per tanggal (siapa hadir, berketerangan, belum hadir) ----------
+  let harian = null; // { pin, tanggal, karyawan, kode }
+  const hMsg = (kind, text) => setMsg($('harianMsg'), kind, text);
+  function openHarian() {
+    if (!settings.url) { openSettings(false); return; }
+    harian = null;
+    $('harianPin').value = ''; $('harianPin').removeAttribute('aria-invalid');
+    $('harianStep1').classList.remove('hidden'); $('harianStep2').classList.add('hidden');
+    $('harianGo').textContent = 'Lanjut';
+    hMsg('info', '');
+    $('harianDlg').showModal();
+    $('harianPin').focus();
+  }
+  function apiErrorText(r) {
+    if (r.message === 'Aksi tidak dikenal') return 'Server belum mendukung fitur ini. Tempel Code.gs terbaru, lalu Deploy > Manage deployments > New version.';
+    if (codeOf(r) === 'bad_token') return friendlyError(r).join('. ');
+    return r.message || 'Terjadi kesalahan.';
+  }
+  async function loadHarian(pin, tanggal) {
+    const btn = $('harianGo');
+    btn.disabled = true; btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Memuat…';
+    try {
+      const r = await api({ action: 'harian', pin, tanggal });
+      if (r.status !== 'ok') {
+        if (r.code === 'bad_pin') { $('harianPin').setAttribute('aria-invalid', 'true'); $('harianPin').select(); }
+        hMsg('err', apiErrorText(r));
+        return false;
+      }
+      harian = { pin, tanggal: r.tanggal, karyawan: r.karyawan || [], kode: r.kode || [] };
+      $('harianStep1').classList.add('hidden'); $('harianStep2').classList.remove('hidden');
+      $('harianTgl').value = r.tanggal;
+      hMsg('info', '');
+      renderHarian();
+      return true;
+    } catch (e) {
+      hMsg('err', 'Gagal memuat: ' + e.message + '. Coba lagi.');
+      return false;
+    } finally {
+      btn.disabled = false; btn.textContent = harian ? 'Muat ulang' : 'Lanjut';
+    }
+  }
+  function renderHarian() {
+    const list = $('harianList');
+    list.textContent = '';
+    const arti = Object.fromEntries(harian.kode.map(k => [k.kode, k.arti]));
+    $('harianLegend').textContent = 'Kode: ' + harian.kode.map(k => `${k.kode} = ${k.arti}`).join(', ') + '. Ketuk kode di nama karyawan untuk mencatatnya.';
+    const hadir = harian.karyawan.filter(k => k.masuk);
+    const ket = harian.karyawan.filter(k => !k.masuk && k.kode);
+    const belum = harian.karyawan.filter(k => !k.masuk && !k.kode);
+    $('hCntIn').textContent = hadir.length; $('hCntKet').textContent = ket.length; $('hCntAbs').textContent = belum.length;
+
+    const group = (cls, title, items, build) => {
+      const g = document.createElement('section'); g.className = 'day-group ' + cls;
+      const h = document.createElement('h3'); h.textContent = title;
+      const c = document.createElement('span'); c.className = 'count'; c.textContent = items.length; h.appendChild(c);
+      g.appendChild(h);
+      if (!items.length) { const p = document.createElement('div'); p.className = 'legend'; p.textContent = 'Tidak ada.'; g.appendChild(p); }
+      items.forEach(k => g.appendChild(build(k)));
+      list.appendChild(g);
+    };
+    const card = (k, tagCls, tagText, sub) => {
+      const d = document.createElement('div'); d.className = 'person';
+      const top = document.createElement('div'); top.className = 'person-top';
+      const nm = document.createElement('div'); nm.className = 'person-name'; nm.textContent = k.nama;
+      const sm = document.createElement('small'); sm.textContent = sub; nm.appendChild(sm);
+      const tag = document.createElement('span'); tag.className = 'tag ' + tagCls; tag.textContent = tagText;
+      top.append(nm, tag); d.appendChild(top);
+      return d;
+    };
+    const chips = (k) => {
+      const box = document.createElement('div'); box.className = 'chips';
+      harian.kode.forEach(c => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (k.kode === c.kode ? ' on' : '');
+        b.textContent = c.kode; b.title = c.arti; b.setAttribute('aria-label', `${c.arti} untuk ${k.nama}`);
+        b.setAttribute('aria-pressed', String(k.kode === c.kode));
+        b.onclick = () => setKode(k, c.kode);
+        box.appendChild(b);
+      });
+      if (k.kode) {
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'chip del';
+        del.textContent = 'Hapus'; del.setAttribute('aria-label', 'Hapus keterangan ' + k.nama);
+        del.onclick = () => setKode(k, 'HAPUS');
+        box.appendChild(del);
+      }
+      return box;
+    };
+    group('g-absent', 'Belum hadir, belum ada keterangan', belum, k => {
+      const d = card(k, 't-none', 'Belum hadir', k.nik ? 'NIK ' + k.nik : ''); d.appendChild(chips(k)); return d;
+    });
+    group('g-ket', 'Tidak hadir dengan keterangan', ket, k => {
+      const d = card(k, 't-ket', `${k.kode} · ${arti[k.kode] || ''}`, k.catatan || (k.nik ? 'NIK ' + k.nik : ''));
+      d.appendChild(chips(k)); return d;
+    });
+    group('g-in', 'Hadir', hadir, k => card(k, k.status === 'Terlambat' ? 't-late' : 't-ok', k.status || 'Hadir',
+      `Masuk ${k.masuk}${k.pulang ? ' · Pulang ' + k.pulang : ''}${k.kode ? ' · ada keterangan ' + k.kode : ''}`));
+  }
+  async function setKode(k, kode) {
+    if (!harian) return;
+    const all = [...$('harianList').querySelectorAll('.chip')];
+    all.forEach(b => { b.disabled = true; });
+    hMsg('info', kode === 'HAPUS' ? `Menghapus keterangan ${k.nama}…` : `Menyimpan ${kode} untuk ${k.nama}…`);
+    try {
+      const r = await api({ action: 'keterangan', pin: harian.pin, uid: k.uid, kode, dari: harian.tanggal, sampai: harian.tanggal, catatan: '' });
+      if (r.status !== 'ok') { hMsg('err', apiErrorText(r)); return; }
+      k.kode = kode === 'HAPUS' ? '' : r.kode;
+      k.catatan = '';
+      renderHarian();
+      hMsg('ok', kode === 'HAPUS' ? `Keterangan ${k.nama} dihapus.` : `${k.nama}: ${r.kode} (${r.arti}) tersimpan.`);
+      addHistory('info', k.nama, kode === 'HAPUS' ? `Keterangan ${harian.tanggal} dihapus` : `${r.kode} · ${r.arti} · ${harian.tanggal}`);
+    } catch (e) {
+      hMsg('err', 'Gagal menyimpan: ' + e.message + '. Coba lagi.');
+    } finally {
+      all.forEach(b => { if (b.isConnected) b.disabled = false; });
+    }
+  }
+  $('harianBtn').onclick = openHarian;
+  $('harianTgl').addEventListener('change', () => { if (harian && $('harianTgl').value) loadHarian(harian.pin, $('harianTgl').value); });
+  $('harianForm').addEventListener('submit', ev => {
+    ev.preventDefault();
+    if ($('harianGo').disabled) return;
+    if (harian) { loadHarian(harian.pin, $('harianTgl').value || harian.tanggal); return; }
+    const pin = $('harianPin').value;
+    if (!pin) { $('harianPin').setAttribute('aria-invalid', 'true'); $('harianPin').focus(); hMsg('err', 'PIN admin wajib diisi.'); return; }
+    loadHarian(pin, todayKey());
+  });
+  $('harianDlg').addEventListener('close', () => { harian = null; });
+
+  // ---------- Mulai ----------
+  $('startBtn').onclick = startScan;
+  $('testBtn').onclick = () => setTestMode(!testMode);
+  if (nfcProblem) { $('unsupportedMsg').textContent = nfcProblem; $('unsupported').classList.remove('hidden'); }
+  tick(); setInterval(tick, 1000);
+  renderChrome(); renderHistory(); saveQueue(); setScanUi(); idle();
+  if (settings.url) pingServer().then(flushQueue);
+
+  // Mulai otomatis jika izin NFC sudah pernah diberikan.
+  (async () => {
+    if (nfcProblem || !settings.url) return;
+    try {
+      const p = await navigator.permissions.query({ name: 'nfc' });
+      if (p.state === 'granted') startScan();
+    } catch {}
+  })();
 })();
 </script>
 </body>
